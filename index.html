@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOTACIONES - Red de rincones</title>
+    <meta name="description" content="Sistema interactivo de votaciones para Red de rincones.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- ========== TOAST CONTAINER ========== -->
+    <div id="toast-container"></div>
+
+    <!-- ========== ENTRY VIEW (SIMPLIFIED LOGIN) ========== -->
+    <div id="view-entry" class="view view-entry active">
+        <div class="entry-bg">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+        </div>
+        <div class="entry-container">
+            <div class="entry-card card-bouncy">
+                <div class="entry-logo">
+                    <div class="logo-icon-bg">
+                        <i class="ri-lightbulb-flash-fill"></i>
+                    </div>
+                    <h1>VOTACIONES</h1>
+                    <div class="entry-subtitle">Red de rincones</div>
+                </div>
+                
+                <h2 class="entry-question">¿Cómo quieres entrar hoy?</h2>
+                
+                <div class="role-selector">
+                    <button class="btn-role btn-role-admin" onclick="App.login('admin')">
+                        <i class="ri-settings-4-fill"></i>
+                        <span>Soy Administrador</span>
+                    </button>
+                    <button class="btn-role btn-role-jury" onclick="App.login('jurado')">
+                        <i class="ri-star-smile-fill"></i>
+                        <span>Soy Jurado / Público</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MAIN APP LAYOUT ========== -->
+    <div id="app-layout" class="app-layout hidden">
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="ri-lightbulb-flash-fill" style="color: var(--accent-yellow)"></i>
+                    <span class="logo-text">VOTACIONES</span>
+                </div>
+                <button id="sidebar-toggle" class="sidebar-toggle btn-icon-flat">
+                    <i class="ri-menu-fold-line"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Principal</span>
+                    <a href="#" class="nav-item active" data-view="dashboard">
+                        <div class="nav-icon-bg nav-bg-blue"><i class="ri-dashboard-3-fill"></i></div>
+                        <span>Panel General</span>
+                    </a>
+                </div>
+
+                <div class="nav-section" id="nav-admin-section">
+                    <span class="nav-section-title">Administración</span>
+                    <a href="#" class="nav-item" data-view="events">
+                        <div class="nav-icon-bg nav-bg-purple"><i class="ri-calendar-event-fill"></i></div>
+                        <span>Eventos</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="participants">
+                        <div class="nav-icon-bg nav-bg-green"><i class="ri-group-fill"></i></div>
+                        <span>Equipos</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="judges">
+                        <div class="nav-icon-bg nav-bg-orange"><i class="ri-user-star-fill"></i></div>
+                        <span>Jurados</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="criteria">
+                        <div class="nav-icon-bg nav-bg-pink"><i class="ri-list-check-3"></i></div>
+                        <span>Criterios</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Votación</span>
+                    <a href="#" class="nav-item" data-view="voting">
+                        <div class="nav-icon-bg nav-bg-yellow"><i class="ri-thumb-up-fill"></i></div>
+                        <span>Votar Ahora</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="results">
+                        <div class="nav-icon-bg nav-bg-cyan"><i class="ri-trophy-fill"></i></div>
+                        <span>Resultados</span>
+                    </a>
+                </div>
+
+                <div class="nav-section" id="nav-future-section">
+                    <span class="nav-section-title">Próximamente</span>
+                    <a href="#" class="nav-item demo-feature">
+                        <div class="nav-icon-bg" style="background: var(--text-muted)"><i class="ri-layout-masonry-fill"></i></div>
+                        <span>Editor Visual (Canva)</span>
+                    </a>
+                    <a href="#" class="nav-item demo-feature">
+                        <div class="nav-icon-bg" style="background: var(--text-muted)"><i class="ri-bar-chart-box-fill"></i></div>
+                        <span>Analítica Avanzada</span>
+                    </a>
+                    <a href="#" class="nav-item demo-feature">
+                        <div class="nav-icon-bg" style="background: var(--text-muted)"><i class="ri-file-download-fill"></i></div>
+                        <span>Exportar Datos</span>
+                    </a>
+                    <a href="#" class="nav-item demo-feature">
+                        <div class="nav-icon-bg" style="background: var(--text-muted)"><i class="ri-smartphone-fill"></i></div>
+                        <span>App Móvil</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <div class="user-avatar" id="sidebar-avatar">A</div>
+                    <div class="user-info">
+                        <span class="user-name" id="sidebar-name">Admin</span>
+                        <span class="user-role" id="sidebar-role">Administrador</span>
+                    </div>
+                </div>
+                <button id="logout-btn" class="btn-icon-flat bg-red" title="Salir">
+                    <i class="ri-logout-box-r-line"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main id="main-content" class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="mobile-menu-btn" class="btn-icon-flat mobile-only">
+                        <i class="ri-menu-line"></i>
+                    </button>
+                    <div class="breadcrumb">
+                        <span id="breadcrumb-text">Panel General</span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button class="btn-icon-flat bg-yellow notification-btn" id="notif-btn">
+                        <i class="ri-notification-3-fill"></i>
+                        <span class="notif-badge">3</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- ===== DASHBOARD VIEW ===== -->
+            <section id="view-dashboard" class="content-view active">
+                <div class="view-header">
+                    <div>
+                        <h1>¡Hola de nuevo! 👋</h1>
+                        <p class="view-subtitle">Resumen de la Red de rincones</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-flat btn-primary" onclick="App.navigate('events')">
+                            <i class="ri-add-line"></i> Crear Evento
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid" id="stats-grid">
+                    <!-- Stats cards rendered by JS -->
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card-bouncy card-recent">
+                        <div class="card-header">
+                            <h3><i class="ri-calendar-event-fill" style="color: var(--primary)"></i> Eventos Recientes</h3>
+                        </div>
+                        <div class="card-body" id="recent-events-list">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                    <div class="card-bouncy card-activity">
+                        <div class="card-header">
+                            <h3><i class="ri-pulse-fill" style="color: var(--accent-pink)"></i> Últimos Movimientos</h3>
+                        </div>
+                        <div class="card-body" id="activity-feed">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== EVENTS VIEW ===== -->
+            <section id="view-events" class="content-view">
+                <div class="view-header">
+                    <div>
+                        <h1>Eventos 🎉</h1>
+                        <p class="view-subtitle">Administra los concursos y retos</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-flat btn-primary" id="btn-new-event">
+                            <i class="ri-add-line"></i> Nuevo Evento
+                        </button>
+                    </div>
+                </div>
+
+                <div class="filters-bar">
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="all">Todos</button>
+                        <button class="filter-tab" data-filter="active">¡En Vivo!</button>
+                        <button class="filter-tab" data-filter="upcoming">Próximos</button>
+                        <button class="filter-tab" data-filter="completed">Terminados</button>
+                    </div>
+                </div>
+
+                <div class="events-grid" id="events-grid">
+                    <!-- Rendered by JS -->
+                </div>
+            </section>
+
+            <!-- ===== PARTICIPANTS VIEW ===== -->
+            <section id="view-participants" class="content-view">
+                <div class="view-header">
+                    <div>
+                        <h1>Equipos 🚀</h1>
+                        <p class="view-subtitle">Genera QRs y administra a los participantes</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-flat btn-green" id="btn-add-participant">
+                            <i class="ri-user-add-fill"></i> Inscribir Equipo
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-container card-bouncy">
+                    <table class="data-table" id="participants-table">
+                        <thead>
+                            <tr>
+                                <th>Equipo</th>
+                                <th>Evento</th>
+                                <th>Categoría</th>
+                                <th>QR Votación</th>
+                            </tr>
+                        </thead>
+                        <tbody id="participants-tbody">
+                            <!-- Rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ===== JUDGES VIEW ===== -->
+            <section id="view-judges" class="content-view">
+                <div class="view-header">
+                    <div>
+                        <h1>Jurados ⭐️</h1>
+                        <p class="view-subtitle">Las personas encargadas de evaluar</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-flat btn-orange" id="btn-add-judge">
+                            <i class="ri-user-star-fill"></i> Invitar Jurado
+                        </button>
+                    </div>
+                </div>
+
+                <div class="judges-grid" id="judges-grid">
+                    <!-- Rendered by JS -->
+                </div>
+            </section>
+
+            <!-- ===== CRITERIA VIEW ===== -->
+            <section id="view-criteria" class="content-view">
+                <div class="view-header">
+                    <div>
+                        <h1>¿Qué evaluamos? 📋</h1>
+                        <p class="view-subtitle">Define los criterios para cada evento</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-flat btn-pink" id="btn-add-criteria">
+                            <i class="ri-add-circle-fill"></i> Nuevo Criterio
+                        </button>
+                    </div>
+                </div>
+
+                <div class="criteria-event-selector card-bouncy">
+                    <label>Selecciona un evento:</label>
+                    <div class="select-wrapper">
+                        <select id="criteria-event-select">
+                            <!-- Rendered by JS -->
+                        </select>
+                        <i class="ri-arrow-down-s-line"></i>
+                    </div>
+                </div>
+
+                <div class="criteria-list-container" id="criteria-list-container">
+                    <!-- Rendered by JS -->
+                </div>
+
+                <div class="card-bouncy criteria-weight-summary" id="criteria-weight-summary">
+                    <!-- Rendered by JS -->
+                </div>
+            </section>
+
+            <!-- ===== VOTING PORTAL VIEW ===== -->
+            <section id="view-voting" class="content-view">
+                <div class="view-header">
+                    <div>
+                        <h1>¡Hora de Votar! 🌟</h1>
+                        <p class="view-subtitle" id="voting-subtitle">Elige tu evento y califica a los equipos</p>
+                    </div>
+                </div>
+
+                <div class="voting-event-selector" id="voting-event-selector">
+                    <!-- Rendered by JS -->
+                </div>
+
+                <div class="voting-interface" id="voting-interface">
+                    <!-- Rendered by JS -->
+                </div>
+            </section>
+
+            <!-- ===== RESULTS VIEW ===== -->
+            <section id="view-results" class="content-view">
+                <div class="view-header">
+                    <div>
+                        <h1>Ganadores 🏆</h1>
+                        <p class="view-subtitle">Descubre a los ganadores de cada evento</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-flat btn-purple" id="btn-presentation-mode">
+                            <i class="ri-projector-fill"></i> Modo Presentación
+                        </button>
+                    </div>
+                </div>
+
+                <div class="results-event-selector card-bouncy">
+                    <label>Selecciona un evento:</label>
+                    <div class="select-wrapper">
+                        <select id="results-event-select">
+                            <!-- Rendered by JS -->
+                        </select>
+                        <i class="ri-arrow-down-s-line"></i>
+                    </div>
+                </div>
+
+                <div class="results-container" id="results-container">
+                    <!-- Rendered by JS -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ========== PRESENTATION MODE FULLSCREEN ========== -->
+    <div id="presentation-view" class="presentation-view hidden">
+        <button class="btn-flat bg-red close-presentation" id="close-presentation">
+            <i class="ri-close-line"></i> Salir
+        </button>
+        <div class="presentation-content">
+            <h1 class="presentation-title" id="presentation-event-title">Evento Red de rincones</h1>
+            <div class="presentation-podium" id="presentation-podium">
+                <!-- Rendered by JS -->
+            </div>
+            <button class="btn-flat btn-yellow presentation-next" id="presentation-next">
+                Revelar Ganadores <i class="ri-arrow-right-line"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========== QR MODAL ========== -->
+    <div id="qr-modal-overlay" class="modal-overlay">
+        <div class="modal card-bouncy qr-modal">
+            <div class="modal-header">
+                <h2>Escanea para Votar 📱</h2>
+                <button class="btn-icon-flat bg-gray modal-close" onclick="App.closeModal('qr-modal-overlay')">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+                <h3 id="qr-team-name" style="margin-bottom: 1rem; color: var(--primary);">Nombre del Equipo</h3>
+                <div class="qr-code-container" style="background: white; padding: 1.5rem; border-radius: 20px; display: inline-block; margin-bottom: 1rem; border: 4px solid var(--border);">
+                    <img id="qr-image" src="" alt="Código QR para votar" style="width: 200px; height: 200px;">
+                </div>
+                <p>Apunta la cámara de tu celular a este código para evaluar a este equipo directamente.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== VOTE CONFIRMATION MODAL ========== -->
+    <div id="vote-confirm-overlay" class="modal-overlay">
+        <div class="modal card-bouncy modal-confirm">
+            <div class="modal-confirm-icon">
+                <i class="ri-checkbox-circle-fill"></i>
+            </div>
+            <h2>¡Casi listo!</h2>
+            <p id="vote-confirm-text">¿Quieres enviar tus votos?</p>
+            <div class="modal-footer" style="justify-content: center; gap: 1rem;">
+                <button class="btn-flat bg-gray" id="vote-cancel-btn">Regresar</button>
+                <button class="btn-flat btn-green" id="vote-submit-btn">
+                    <i class="ri-send-plane-fill"></i> Enviar Voto
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
